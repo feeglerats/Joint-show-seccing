@@ -160,10 +160,11 @@ breederowned <- subset(petsfinal, `Breeder owned` == "Yes", select=PetsPen) |>
   dplyr::rename(BreederOwned = PetsPen)
 
 #CHECK FOR ANY WITH NO ENTRIES AND REMOVE#
-petslists <- rbind.fill(breederowned,rescue, jrpets)
+petslists <- plyr::rbind.fill(breederowned,rescue, jrpets)
 
 allrats <- cleandata |>
-  left_join(varsdata[,c('Rat name','VarsPen')]) |>
+  left_join(nersvars[,c('Rat name','NERSVarsPen')]) |>
+  left_join(nfrsvars[,c('Rat name', 'NFRSVarsPen')]) |>
   left_join(petsdata[,c('Rat name', 'PetsPen')])
 
 allratsfinal <- allrats[c(1,20,27,21,16,28,29)] |>
